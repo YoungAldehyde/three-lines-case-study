@@ -7,6 +7,8 @@ I designed, built, and operate [Three Lines](https://threelinesstocks.com/), a U
 **Scope** · Product design, data science, full-stack development, and ongoing operations  
 **Scale** · Expanded the published scanner from **203 to 759 U.S. stocks**
 
+[Product decisions](docs/product-design.md) · [Scoring and evaluation](docs/scoring-and-evaluation.md) · [Architecture and operations](docs/architecture-and-operations.md)
+
 ![Illustrated Planner walkthrough using fictional data. A lower entry reduces modeled fills from 65 to 42 out of 100 examples. The plan is saved for simulated tracking.](assets/planner-example.gif)
 
 *Portfolio walkthrough. All prices, scores, and outcomes in the illustration are fictional.*
@@ -41,9 +43,13 @@ I expanded coverage beyond the original technology focus while keeping a sector 
 
 The release gave me a concrete definition of done for a bigger scanner. A larger ticker count had to come with a coherent close, ranks, and pages that all agreed.
 
+In a separate isolated benchmark, the median repeat-request time for the landing page fell from **127 ms to 15 ms**. The [operations case study](docs/architecture-and-operations.md#measuring-a-faster-read-path) describes the test scope and the access checks that shaped the change.
+
 ## A worked Planner example
 
 Take a fictional long setup with an entry of **$100**, stop of **$94**, and target of **$112**. The planned reward is **2.0×** the planned risk. Lowering the entry to **$97** while holding the other levels fixed increases the ratio to **5.0×**. In the illustration, only **42 of 100** example orders fill at the lower entry, compared with **65 of 100** at the original entry. That is the decision the interface makes visible.
+
+[See the full example and how ambiguous daily bars are handled](docs/scoring-and-evaluation.md#worked-backtest-example).
 
 ---
 
