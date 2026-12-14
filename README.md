@@ -1,10 +1,10 @@
-# Three Lines
+# Three Lines Stocks
 
-**From market close to a testable trade plan**
+**A product case study about making a trade plan testable**
 
 I designed, built, and operate [Three Lines](https://threelinesstocks.com/), a U.S. stock research and trade-planning product for swing traders. It helps someone move from **What should I look at tonight?** to a plan with an entry, a stop, and a target they can review before committing capital.
 
-**Scope** · Product design, data science, full-stack development, and ongoing operations  
+**Scope** · Product design, data science, full-stack development, and ongoing operations
 **Scale** · Expanded the published scanner from **203 to 759 U.S. stocks**
 
 [Product decisions](docs/product-design.md) · [Scoring and evaluation](docs/scoring-and-evaluation.md) · [Architecture and operations](docs/architecture-and-operations.md)
@@ -18,7 +18,7 @@ I designed, built, and operate [Three Lines](https://threelinesstocks.com/), a U
 | What the user needs | How I designed for it |
 | --- | --- |
 | Understand why a stock is ranked highly | The overview shows a Stock Health score. A separate explanation names the individual reading and links to its category. An illustrative setup category can be **5/10** while one reading within it is **2/10**. |
-| See the trade-off before committing capital | A preset gives the user a starting entry, stop, and target. Moving the three lines changes the plan's risk and reward and shows how the historical comparison changes. The example compares similar rank bands and entry setups. |
+| See the trade-off before committing capital | A preset gives the user a starting entry, stop, and target. Moving the three lines changes the plan's risk and reward and shows how the historical comparison changes. The user can see how often similar orders went unfilled. |
 | Understand what a backtest actually counted | Start with every eligible order. Show orders that never filled, then distinguish targets reached first, stops reached first, time exits, and cases where the daily bar cannot establish the order of events. Keep the sample size visible. |
 | Follow through after the plan is saved | Simulated tracking gives the plan a status the user can revisit after the close. The public record also includes published plans that never entered. |
 
@@ -39,11 +39,15 @@ The refresh worker prepares and checks each research snapshot before the web app
 
 ### Operating the expansion
 
-I expanded coverage beyond the original technology focus while keeping a sector and comparison ETF for each admitted ticker. The release checks confirmed **759 distinct ranks** and matched each published close to its source session. I verified the published output on the site and kept the previous snapshot available for rollback.
+I expanded coverage beyond the original technology focus and checked reference data for each new stock. The release checks confirmed **759 distinct ranks** and matched each published close to its source session. I verified the published output on the site and kept the previous snapshot available for rollback.
 
 The release gave me a concrete definition of done for a bigger scanner. A larger ticker count had to come with a coherent close, ranks, and pages that all agreed.
 
-In a separate isolated benchmark, the median repeat-request time for the landing page fell from **127 ms to 15 ms**. The [operations case study](docs/architecture-and-operations.md#measuring-a-faster-read-path) describes the test scope and the access checks that shaped the change.
+I also reduced repeated work on public pages and checked that the faster path still respected membership permissions. [Read how I tested the change](docs/architecture-and-operations.md#measuring-a-faster-read-path).
+
+## One design decision
+
+A better reward-to-risk ratio can make an order look more attractive even when it rarely fills. I put the number of unfilled orders next to the editable plan. That lets the user judge both consequences of moving the entry in the same view.
 
 ## A worked Planner example
 
@@ -53,4 +57,12 @@ Take a fictional long setup with an entry of **$100**, stop of **$94**, and targ
 
 ---
 
-© Three Lines. All rights reserved.
+## About this repository
+
+This is a public walkthrough of a live product. The implementation and research data are private. The illustrated orders describe a design decision and carry no performance claim.
+
+## 한국어 요약
+
+미국 주식 리서치 제품을 직접 설계하고 개발해 운영하고 있습니다. 진입가를 조정하면 예상 손익비와 주문 체결 가능성 사이에 어떤 차이가 생기는지 가상의 사례로 보여줍니다. 종목을 확대할 때 화면별 기준일과 순위가 일치하는지도 검증했습니다. 이 저장소에는 공개용 사례와 설명만 포함했습니다.
+
+© Three Lines Stocks. All rights reserved.
